@@ -1,0 +1,35 @@
+## Advisory Policy
+
+Investor recommendations are generated deterministically from risk
+tolerance and investment horizon.
+
+- Conservative: maximum variance 0.03, minimum horizon 3 years.
+- Moderate: maximum variance 0.06, minimum horizon 5 years.
+- Aggressive: maximum variance 0.12, minimum horizon 2 years.
+
+Eligible stocks are ranked by CAPM expected return in descending order.
+
+## Investor Advisory
+
+The advisory engine uses deterministic CAPM and variance calculations
+from the supplied stock universe and investor profiles.
+
+The advisory layer runs in `MOCK_LLM` mode so that the output is
+deterministic and reproducible without requiring an external LLM API.
+
+Five investor advisory outputs are recorded in:
+
+`results/advisory_run.txt`
+
+### CAPM Assumptions
+
+- Risk-free rate: 7%
+- Market return: 13%
+
+### Investor Risk Policy
+
+- Conservative: maximum variance 0.03, minimum horizon 3 years
+- Moderate: maximum variance 0.06, minimum horizon 5 years
+- Aggressive: maximum variance 0.12, minimum horizon 2 years
+
+Eligible stocks are ranked by CAPM expected return.
