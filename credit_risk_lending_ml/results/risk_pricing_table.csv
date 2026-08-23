@@ -1,0 +1,5 @@
+risk_band,default_probability_range,interest_rate
+Low,0% - 10%,10%
+Medium,10% - 20%,14%
+High,20% - 40%,18%
+Very High,40%+,24%

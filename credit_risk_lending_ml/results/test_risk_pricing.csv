@@ -1,0 +1,101 @@
+predicted_default_probability,risk_band,interest_rate
+0.04,Low,0.1
+0.765,Very High,0.24
+0.075,Low,0.1
+0.175,Medium,0.14
+0.215,High,0.18
+0.275,High,0.18
+0.33,High,0.18
+0.035,Low,0.1
+0.56,Very High,0.24
+0.28,High,0.18
+0.275,High,0.18
+0.175,Medium,0.14
+0.175,Medium,0.14
+0.355,High,0.18
+0.71,Very High,0.24
+0.08,Low,0.1
+0.505,Very High,0.24
+0.155,Medium,0.14
+0.1,Medium,0.14
+0.105,Medium,0.14
+0.095,Low,0.1
+0.2,High,0.18
+0.06,Low,0.1
+0.56,Very High,0.24
+0.08,Low,0.1
+0.6,Very High,0.24
+0.095,Low,0.1
+0.035,Low,0.1
+0.215,High,0.18
+0.305,High,0.18
+0.79,Very High,0.24
+0.44,Very High,0.24
+0.095,Low,0.1
+0.35,High,0.18
+0.305,High,0.18
+0.53,Very High,0.24
+0.145,Medium,0.14
+0.73,Very High,0.24
+0.105,Medium,0.14
+0.05,Low,0.1
+0.3,High,0.18
+0.45,Very High,0.24
+0.375,High,0.18
+0.64,Very High,0.24
+0.035,Low,0.1
+0.245,High,0.18
+0.28,High,0.18
+0.225,High,0.18
+0.485,Very High,0.24
+0.18,Medium,0.14
+0.07,Low,0.1
+0.32,High,0.18
+0.29,High,0.18
+0.69,Very High,0.24
+0.22,High,0.18
+0.21,High,0.18
+0.13,Medium,0.14
+0.225,High,0.18
+0.36,High,0.18
+0.565,Very High,0.24
+0.15,Medium,0.14
+0.54,Very High,0.24
+0.06,Low,0.1
+0.235,High,0.18
+0.62,Very High,0.24
+0.45,Very High,0.24
+0.365,High,0.18
+0.1,Medium,0.14
+0.12,Medium,0.14
+0.285,High,0.18
+0.175,Medium,0.14
+0.785,Very High,0.24
+0.205,High,0.18
+0.045,Low,0.1
+0.02,Low,0.1
+0.215,High,0.18
+0.505,Very High,0.24
+0.01,Low,0.1
+0.175,Medium,0.14
+0.7,Very High,0.24
+0.235,High,0.18
+0.34,High,0.18
+0.475,Very High,0.24
+0.525,Very High,0.24
+0.11,Medium,0.14
+0.075,Low,0.1
+0.095,Low,0.1
+0.695,Very High,0.24
+0.6,Very High,0.24
+0.685,Very High,0.24
+0.175,Medium,0.14
+0.29,High,0.18
+0.465,Very High,0.24
+0.09,Low,0.1
+0.265,High,0.18
+0.3,High,0.18
+0.235,High,0.18
+0.335,High,0.18
+0.675,Very High,0.24
+0.285,High,0.18
