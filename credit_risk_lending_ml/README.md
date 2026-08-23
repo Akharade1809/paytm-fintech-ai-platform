@@ -77,3 +77,55 @@ The `is_thin_file` feature had a lower importance of 1.48%. This does
 not mean thin-file status is irrelevant; it indicates that, within this
 seeded dataset and this Random Forest model, it contributed less to the
 model's predictive splits than the higher-ranked features.
+
+## Bias Awareness
+
+The credit-risk model may create unequal outcomes across applicant groups,
+particularly for thin-file applicants and applicants with different
+employment types. In this dataset, 80 of the 400 applicants (20%) have a
+missing credit bureau score and are classified as thin-file applicants.
+Although the missing bureau scores are handled using a median calculated
+only from the training set, this imputation replaces individual missing
+information with a population-level value and may reduce meaningful
+differences between applicants. The `is_thin_file` indicator is retained
+so that the model can still distinguish applicants who originally lacked
+a bureau score.
+
+Employment type is also included as a categorical model feature. The
+Random Forest feature-importance results show relatively small importance
+for the employment-type categories compared with income, credit
+utilization, UPI inflow, bounced payments, and credit bureau score.
+However, low feature importance alone does not establish that the model
+has no disparate impact.
+
+The model comparison also shows that performance can vary depending on
+the metric being prioritized. Logistic Regression achieved higher
+ROC-AUC and PR-AUC, while Random Forest achieved higher recall and F1 on
+the held-out test set. Therefore, model selection should not rely only
+on overall accuracy or a single metric. Recall and other performance
+measures should be monitored across relevant applicant groups where
+sufficient data exists.
+
+In a production lending system, fairness monitoring should include
+comparing approval rates, predicted-risk distributions, false-positive
+rates, false-negative rates, and recall across relevant groups. The
+model should also be periodically re-evaluated for changes in applicant
+mix and data quality. If material disparities are identified, the
+features, preprocessing approach, thresholds, and model should be
+reviewed before deployment.
+
+## Final Model Recommendation
+
+Random Forest is selected as the final model for the required downstream
+risk-pricing analysis. On the held-out test set, it achieved an F1 score
+of 0.380952 and recall of 0.400000, compared with 0.368421 F1 and 0.350000
+recall for Logistic Regression.
+
+Logistic Regression performed better on ROC-AUC (0.718750 versus 0.660000)
+and PR-AUC (0.372296 versus 0.286065). However, Random Forest provided the
+higher recall and F1, which are prioritized here because identifying
+actual defaults is important in the lending-risk use case.
+
+This recommendation applies to the seeded assignment dataset and should
+not be treated as evidence that Random Forest would necessarily be the
+best model in production.
