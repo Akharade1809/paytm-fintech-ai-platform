@@ -82,9 +82,9 @@ for cluster in range(8):
         })
 
 ledger = pd.DataFrame(rows)  # 500 + 15 + 32 = 547 rows
-merchants.to_csv("merchants.csv", index=False)
-users.to_csv("users.csv", index=False)
-ledger.to_csv("ledger.csv", index=False)
+merchants.to_csv("data/merchants.csv", index=False)
+users.to_csv("data/users.csv", index=False)
+ledger.to_csv("data/ledger.csv", index=False)
 
 # --- build the deliberately-discrepant "gateway export" copy for reconciliation ---
 gateway = ledger.copy()
@@ -110,4 +110,4 @@ gateway = pd.concat([gateway, pd.DataFrame(extra_rows)], ignore_index=True)
 status_idx = np.random.choice(len(gateway), size=int(0.02 * n), replace=False)
 gateway.loc[status_idx, "status"] = "failed"
 
-gateway.to_csv("gateway_export.csv", index=False)
+gateway.to_csv("data/gateway_export.csv", index=False)
