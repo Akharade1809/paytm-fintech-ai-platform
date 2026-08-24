@@ -51,3 +51,22 @@ six supplied disclosure snippets.
 The recorded extraction output is stored in:
 
 `results/disclosure_extraction.txt`
+
+## Disclosure Integrity Verification
+
+Each extracted disclosure is converted into a deterministic record
+containing the disclosure category, source text, and SHA-256 hash.
+
+The hash is recomputed during verification and compared with the stored
+hash. All six supplied disclosure records successfully passed verification.
+
+| Metric | Result |
+|---|---:|
+| Disclosures extracted | 6 |
+| Hashes generated | 6 |
+| Records verified | 6 |
+| Verification success rate | 100% |
+
+The recorded output is stored in:
+
+`results/disclosure_extraction.txt`
