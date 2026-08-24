@@ -1,0 +1,36 @@
+
+=== PAYFIN ===
+Bull: PAYFIN has an analyst expected return of 16.00%, which is above the CAPM estimate of 15.10%.
+Bear: PAYFIN has a standard deviation of 28.00% and variance of 0.0784. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYFIN: Cautious outlook — analyst expected return exceeds the CAPM estimate.
+
+=== PAYRETAIL ===
+Bull: PAYRETAIL has a CAPM expected return of 12.10%, which meets or exceeds the analyst expected return of 11.00%.
+Bear: PAYRETAIL has a standard deviation of 17.00% and variance of 0.0289. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYRETAIL: Positive outlook — CAPM return meets or exceeds the analyst expected return.
+
+=== PAYINFRA ===
+Bull: PAYINFRA has a CAPM expected return of 13.60%, which meets or exceeds the analyst expected return of 13.50%.
+Bear: PAYINFRA has a standard deviation of 22.00% and variance of 0.0484. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYINFRA: Positive outlook — CAPM return meets or exceeds the analyst expected return.
+
+=== PAYGOLD ===
+Bull: PAYGOLD has a CAPM expected return of 8.20%, which meets or exceeds the analyst expected return of 8.00%.
+Bear: PAYGOLD has a standard deviation of 12.00% and variance of 0.0144. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYGOLD: Positive outlook — CAPM return meets or exceeds the analyst expected return.
+
+=== PAYBOND ===
+Bull: PAYBOND has a CAPM expected return of 7.30%, which meets or exceeds the analyst expected return of 6.50%.
+Bear: PAYBOND has a standard deviation of 4.00% and variance of 0.0016. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYBOND: Positive outlook — CAPM return meets or exceeds the analyst expected return.
+
+=== PAYTECH ===
+Bull: PAYTECH has an analyst expected return of 19.00%, which is above the CAPM estimate of 16.30%.
+Bear: PAYTECH has a standard deviation of 34.00% and variance of 0.1156. Higher volatility increases the risk that realized returns differ materially from expectations.
+Rebuttal: The return case should therefore be considered together with the volatility profile rather than evaluating expected return in isolation.
+Verdict: PAYTECH: Cautious outlook — analyst expected return exceeds the CAPM estimate.
