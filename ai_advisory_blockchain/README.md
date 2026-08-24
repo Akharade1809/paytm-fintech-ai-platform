@@ -33,3 +33,21 @@ Five investor advisory outputs are recorded in:
 - Aggressive: maximum variance 0.12, minimum horizon 2 years
 
 Eligible stocks are ranked by CAPM expected return.
+
+## Blockchain-Ready Disclosure Extraction
+
+The disclosure workflow uses deterministic rule-based extraction over the
+six supplied disclosure snippets.
+
+| Document | Extracted Category |
+|---|---|
+| doc_01 | input_cost_assumption |
+| doc_02 | litigation |
+| doc_03 | customer_concentration |
+| doc_04 | demand_macro_uncertainty |
+| doc_05 | capex |
+| doc_06 | regulatory_compliance |
+
+The recorded extraction output is stored in:
+
+`results/disclosure_extraction.txt`
