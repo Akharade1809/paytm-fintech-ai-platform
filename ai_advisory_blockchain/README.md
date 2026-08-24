@@ -34,6 +34,42 @@ Five investor advisory outputs are recorded in:
 
 Eligible stocks are ranked by CAPM expected return.
 
+## DCF Valuation
+
+The DCF uses a five-year forecast with the following deterministic
+assumptions:
+
+| Assumption | Value |
+|---|---:|
+| Base revenue | INR 100,000,000 |
+| Revenue growth | 10% |
+| EBIT margin | 15% |
+| Tax rate | 25% |
+| D&A | INR 5,000,000 |
+| Capex | INR 7,000,000 |
+| Change in NWC | INR 2,000,000 |
+| WACC | 10% |
+| Terminal growth | 3% |
+| Forecast period | 5 years |
+
+### Base Valuation
+
+| Metric | Value |
+|---|---:|
+| PV of forecast FCF | INR 41,086,853 |
+| Terminal value | INR 207,739,780 |
+| PV of terminal value | INR 128,990,059 |
+| Enterprise value | INR 170,076,912 |
+
+### Sensitivity Analysis
+
+Enterprise value was tested across WACC values of 8%, 9%, 10%, 11%,
+and 12%, and terminal growth rates of 2%, 3%, and 4%.
+
+The complete recorded forecast and sensitivity output is stored in:
+
+`results/dcf_run.txt`
+
 ## Blockchain-Ready Disclosure Extraction
 
 The disclosure workflow uses deterministic rule-based extraction over the
