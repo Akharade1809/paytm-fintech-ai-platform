@@ -1,0 +1,18 @@
+DCF Forecast
+Year 1 | Revenue: INR 110,000,000 | FCF: INR 8,375,000 | PV FCF: INR 7,613,636
+Year 2 | Revenue: INR 121,000,000 | FCF: INR 9,612,500 | PV FCF: INR 7,944,215
+Year 3 | Revenue: INR 133,100,000 | FCF: INR 10,973,750 | PV FCF: INR 8,244,741
+Year 4 | Revenue: INR 146,410,000 | FCF: INR 12,471,125 | PV FCF: INR 8,517,946
+Year 5 | Revenue: INR 161,051,000 | FCF: INR 14,118,238 | PV FCF: INR 8,766,315
+
+DCF Valuation
+PV of forecast FCF: INR 41,086,853
+Terminal value: INR 207,739,780
+PV of terminal value: INR 128,990,059
+Enterprise value: INR 170,076,912
+
+DCF Sensitivity Analysis
+ terminal_growth      WACC_8%      WACC_9%     WACC_10%     WACC_11%     WACC_12%
+            0.02 2.068292e+08 1.759644e+08 1.528574e+08 1.349205e+08 1.206012e+08
+            0.03 2.414203e+08 1.997780e+08 1.700769e+08 1.478373e+08 1.305705e+08
+            0.04 2.933069e+08 2.331171e+08 1.930363e+08 1.644447e+08 1.430322e+08
