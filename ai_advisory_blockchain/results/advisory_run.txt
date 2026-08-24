@@ -1,0 +1,19 @@
+Stock Metrics
+PAYFIN | CAPM: 0.1510 | Variance: 0.0784
+PAYRETAIL | CAPM: 0.1210 | Variance: 0.0289
+PAYINFRA | CAPM: 0.1360 | Variance: 0.0484
+PAYGOLD | CAPM: 0.0820 | Variance: 0.0144
+PAYBOND | CAPM: 0.0730 | Variance: 0.0016
+PAYTECH | CAPM: 0.1630 | Variance: 0.1156
+
+Investor Advisory Outputs
+
+Investor INV01: Conservative risk tolerance, 3-year horizon, investment amount INR 200,000. Based on the deterministic risk and return analysis, the recommended stocks are: PAYRETAIL, PAYGOLD, PAYBOND. This recommendation is generated in MOCK_LLM mode from the provided investor profile and stock metrics.
+
+Investor INV02: Moderate risk tolerance, 7-year horizon, investment amount INR 500,000. Based on the deterministic risk and return analysis, the recommended stocks are: PAYINFRA, PAYRETAIL, PAYGOLD, PAYBOND. This recommendation is generated in MOCK_LLM mode from the provided investor profile and stock metrics.
+
+Investor INV03: Aggressive risk tolerance, 12-year horizon, investment amount INR 300,000. Based on the deterministic risk and return analysis, the recommended stocks are: PAYTECH, PAYFIN, PAYINFRA, PAYRETAIL, PAYGOLD, PAYBOND. This recommendation is generated in MOCK_LLM mode from the provided investor profile and stock metrics.
+
+Investor INV04: Moderate risk tolerance, 5-year horizon, investment amount INR 800,000. Based on the deterministic risk and return analysis, the recommended stocks are: PAYINFRA, PAYRETAIL, PAYGOLD, PAYBOND. This recommendation is generated in MOCK_LLM mode from the provided investor profile and stock metrics.
+
+Investor INV05: Aggressive risk tolerance, 2-year horizon, investment amount INR 150,000. Based on the deterministic risk and return analysis, the recommended stocks are: PAYTECH, PAYFIN, PAYINFRA, PAYRETAIL, PAYGOLD, PAYBOND. This recommendation is generated in MOCK_LLM mode from the provided investor profile and stock metrics.

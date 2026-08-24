@@ -1,0 +1,7 @@
+Disclosure Extraction Results
+input_cost_assumption | verified=True | sha256=635d85b53bdf6797d205afcc0398a94380fb50720f64a35d07a7a205563f1b04 | doc_01: Assuming input costs remain stable through the next two quarters, we expect margins to hold at current levels.
+litigation | verified=True | sha256=79f29fcdc00b94e614b80c5a8ab82b3fca9be0e74eb03a781344ca62b39187ac | doc_02: The company faces an ongoing litigation matter related to a former vendor contract; management believes the exposure is not material.
+customer_concentration | verified=True | sha256=e33018f8527e15e74124e98aea8c1ad001e6358e153a6bb9fdd25914d3ed2d91 | doc_03: Our top three customers together account for approximately 42 percent of total revenue this year.
+demand_macro_uncertainty | verified=True | sha256=5948521052b1f9550105411cc154317c4610ebf5bba1b8c928edd462ba1ff18a | doc_04: We remain cautiously optimistic about demand recovery, though visibility beyond the next quarter is limited given macro uncertainty.
+capex | verified=True | sha256=d7a63b31d39493f7ab5d99831f810336f220483b4cd410ed9a026e6017558105 | doc_05: The board is confident in the long-term strategy and has approved an expanded capital expenditure plan for the coming year.
+regulatory_compliance | verified=True | sha256=c00e4be7cb8866566301ca092641b558f103a0e82f1debae5f743b13a62b1860 | doc_06: A recent regulatory notice has been received regarding data-localization compliance; the company is in active dialogue with the regulator.
