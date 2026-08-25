@@ -1,8 +1,5 @@
-pandas
-numpy
-matplotlib
-openpyxl
-
-scikit-learn
-
-# No additional third-party dependency is required for the mandatory MOCK_LLM implementation
+pandas==3.0.5
+numpy==2.5.2
+matplotlib==3.11.1
+openpyxl==3.1.5
+scikit-learn==1.9.0

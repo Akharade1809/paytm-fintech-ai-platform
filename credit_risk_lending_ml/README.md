@@ -1,57 +1,73 @@
 # Part 2 — Credit Risk & Lending ML
 
-## Seed Data
+Credit-risk and lending analytics pipeline: deterministic data generation, thin-file detection, leakage-safe preprocessing, default-risk modelling, risk-based pricing, transaction anomaly detection, and bias review.
 
-- Applicants: 400
+## Project Structure
+
+```text
+credit_risk_lending_ml/
+├── README.md
+├── generate_data.py
+├── modeling.py
+├── data/
+│   ├── credit_applicants.csv
+│   └── txn_behaviour.csv
+└── results/
+    └── ...
+```
+
+## Reproduce
+
+```bash
+cd credit_risk_lending_ml
+python generate_data.py   # writes data/credit_applicants.csv, data/txn_behaviour.csv
+python modeling.py        # split, impute, train, price, detect anomalies
+```
+
+## Data
+
+| Dataset | Rows | Notes |
+|---|---:|---|
+| Credit applicants | 400 | fields: `applicant_id`, `age`, `monthly_income_inr`, `existing_loans_count`, `credit_utilization_ratio`, `upi_monthly_inflow_inr`, `bounced_payments_count`, `credit_bureau_score`, `employment_type`, `default` |
+| Transaction behaviour | 265 | fields: `txn_id`, `applicant_id`, `txn_hour`, `is_new_device`, `txn_amount_inr`, `channel`; 15 seeded anomalies |
+
+- Target: `default` (1 = default, 0 = non-default)
 - Default rate: 20.25%
-- Missing `credit_bureau_score`: 80 rows (20.00%)
-- Transaction-behaviour rows: 265
-- Seeded anomalies: 15
+- Missing `credit_bureau_score`: 80 rows (20.00%) → these are **thin-file** applicants (`is_thin_file` retained as a feature, not dropped)
 - Random seed: 42
+
+## Train/Test Split & Preprocessing
+
+| Dataset | Rows | Default Rate |
+|---|---:|---:|
+| Training | 300 | 20.33% |
+| Test | 100 | 20.00% |
+
+Bureau-score median is computed **from the training set only** (612.0) and used to impute missing scores in both splits — avoids test-set leakage. Processed feature matrices: training `(300, 11)`, test `(100, 11)`. Employment type is one-hot encoded.
 
 ## Model Comparison
 
 | Model | ROC-AUC | PR-AUC | F1 | Recall | Precision |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.718750 | 0.372296 | 0.368421 | 0.350000 | 0.388889 |
-| Random Forest | 0.660000 | 0.286065 | 0.380952 | 0.400000 | 0.363636 |
+| Logistic Regression | 0.7188 | 0.3723 | 0.3684 | 0.35 | 0.3889 |
+| Random Forest | 0.6600 | 0.2861 | 0.3810 | 0.40 | 0.3636 |
 
-### Selected Model
-
-Random Forest is selected for the downstream risk-pricing analysis because
-it achieved the higher recall (0.40) and F1 score (0.380952) on the held-out
-test set. This prioritizes identifying more actual defaults while retaining
-the stronger F1 performance among the two tested models.
+**Selected: Random Forest**, for downstream risk pricing — higher recall (0.40) and F1 (0.3810) on the held-out test set, prioritizing catching actual defaults. Logistic Regression is stronger on ROC-AUC/PR-AUC (better overall ranking), so the choice is metric-dependent, not universal.
 
 ## Risk Pricing
 
-The Random Forest model was used to generate predicted default
-probabilities for the held-out test set.
+| Risk Band | Default Probability | Interest Rate | Test-Set Applicants |
+|---|---:|---:|---:|
+| Low | 0–10% | 10% | 20 |
+| Medium | 10–20% | 14% | 17 |
+| High | 20–40% | 18% | 35 |
+| Very High | 40%+ | 24% | 28 |
 
-| Risk Band | Default Probability | Interest Rate |
-|---|---:|---:|
-| Low | 0% - 10% | 10% |
-| Medium | 10% - 20% | 14% |
-| High | 20% - 40% | 18% |
-| Very High | 40%+ | 24% |
+Very-high-risk applicants should also get manual review before approval.
 
-The 100 held-out applicants were distributed across the bands as follows:
+## Transaction Anomaly Detection
 
-| Risk Band | Applicants |
-|---|---:|
-| Low | 20 |
-| Medium | 17 |
-| High | 35 |
-| Very High | 28 |
-
-## Isolation Forest Anomaly Detection
-
-An Isolation Forest was trained on transaction-behaviour features
-`txn_hour`, `is_new_device`, and `txn_amount_inr` using
-`contamination=0.05` and `random_state=42`.
-
-The model detected 14 anomalies out of 265 transaction-behaviour rows.
-The seeded dataset contains 15 known anomalies.
+Isolation Forest on `txn_hour`, `is_new_device`, `txn_amount_inr` (`contamination=0.05`, `random_state=42`).
 
 | Metric | Result |
 |---|---:|
@@ -59,73 +75,51 @@ The seeded dataset contains 15 known anomalies.
 | Seeded anomalies | 15 |
 | Anomaly recall | 66.67% |
 
-The anomaly recall reflects the result of the required contamination
-setting without tuning the model specifically to the seeded anomaly labels.
-
 ## Random Forest Feature Importance
 
-The Random Forest feature importance results show that the largest
-contributions came from monthly income, credit utilization ratio,
-UPI monthly inflow, bounced payments, and credit bureau score.
-
-The three most important features were monthly income (25.16%),
-credit utilization ratio (17.82%), and UPI monthly inflow (13.99%).
-Bounced payments and credit bureau score contributed 11.88% and
-10.55%, respectively.
-
-The `is_thin_file` feature had a lower importance of 1.48%. This does
-not mean thin-file status is irrelevant; it indicates that, within this
-seeded dataset and this Random Forest model, it contributed less to the
-model's predictive splits than the higher-ranked features.
+| Feature | Importance |
+|---|---:|
+| Monthly income | 25.16% |
+| Credit utilization ratio | 17.82% |
+| UPI monthly inflow | 13.99% |
+| Bounced payments count | 11.88% |
+| Credit bureau score | 10.55% |
+| Age | 8.83% |
+| Existing loans count | 5.43% |
+| Employment type (self-employed) | 2.03% |
+| Employment type (salaried) | 1.96% |
+| Thin-file indicator | 1.48% |
+| Employment type (gig) | 0.86% |
 
 ## Bias Awareness
 
-The credit-risk model may create unequal outcomes across applicant groups,
-particularly for thin-file applicants and applicants with different
-employment types. In this dataset, 80 of the 400 applicants (20%) have a
-missing credit bureau score and are classified as thin-file applicants.
-Although the missing bureau scores are handled using a median calculated
-only from the training set, this imputation replaces individual missing
-information with a population-level value and may reduce meaningful
-differences between applicants. The `is_thin_file` indicator is retained
-so that the model can still distinguish applicants who originally lacked
-a bureau score.
+- Thin-file applicants: 80/400 (20%) — handled via training-only median imputation + `is_thin_file` flag, not exclusion.
+- Employment type carries low feature importance here, but that alone doesn't rule out disparate impact.
+- Model choice trades off metrics (LR: ROC-AUC/PR-AUC; RF: recall/F1) — no single metric should drive selection.
+- Production use should monitor approval rates, risk distributions, and false-positive/negative rates across applicant groups, and treat model probability as input to policy review, not a final decision.
 
-Employment type is also included as a categorical model feature. The
-Random Forest feature-importance results show relatively small importance
-for the employment-type categories compared with income, credit
-utilization, UPI inflow, bounced payments, and credit bureau score.
-However, low feature importance alone does not establish that the model
-has no disparate impact.
+## Key Results
 
-The model comparison also shows that performance can vary depending on
-the metric being prioritized. Logistic Regression achieved higher
-ROC-AUC and PR-AUC, while Random Forest achieved higher recall and F1 on
-the held-out test set. Therefore, model selection should not rely only
-on overall accuracy or a single metric. Recall and other performance
-measures should be monitored across relevant applicant groups where
-sufficient data exists.
+| Metric | Result |
+|---|---:|
+| Applicants | 400 |
+| Transaction records | 265 |
+| Default rate | 20.25% |
+| Thin-file applicants | 80 (20.00%) |
+| Training-only bureau median | 612.0 |
+| Logistic Regression ROC-AUC / PR-AUC | 0.7188 / 0.3723 |
+| Random Forest ROC-AUC / PR-AUC | 0.6600 / 0.2861 |
+| Isolation Forest anomaly recall | 66.67% (14/15) |
 
-In a production lending system, fairness monitoring should include
-comparing approval rates, predicted-risk distributions, false-positive
-rates, false-negative rates, and recall across relevant groups. The
-model should also be periodically re-evaluated for changes in applicant
-mix and data quality. If material disparities are identified, the
-features, preprocessing approach, thresholds, and model should be
-reviewed before deployment.
+## Submission Artifacts
 
-## Final Model Recommendation
-
-Random Forest is selected as the final model for the required downstream
-risk-pricing analysis. On the held-out test set, it achieved an F1 score
-of 0.380952 and recall of 0.400000, compared with 0.368421 F1 and 0.350000
-recall for Logistic Regression.
-
-Logistic Regression performed better on ROC-AUC (0.718750 versus 0.660000)
-and PR-AUC (0.372296 versus 0.286065). However, Random Forest provided the
-higher recall and F1, which are prioritized here because identifying
-actual defaults is important in the lending-risk use case.
-
-This recommendation applies to the seeded assignment dataset and should
-not be treated as evidence that Random Forest would necessarily be the
-best model in production.
+```text
+credit_risk_lending_ml/
+├── README.md
+├── generate_data.py
+├── modeling.py
+├── data/
+│   ├── credit_applicants.csv
+│   └── txn_behaviour.csv
+└── results/
+```
